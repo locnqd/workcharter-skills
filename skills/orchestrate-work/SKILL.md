@@ -6,7 +6,7 @@ description: Runs work that needs more than one agent, from splitting and briefi
 
 **Goal:** a result that works, that can be undone, and that somebody who did not build it has checked where a mistake would matter. Use as few agents as that takes.
 
-**You opened this by yourself?** That is for a job with three or more parts that must be coordinated. Tell the user in one line that you lead several agents and how many, then go on without waiting for an answer. If the number grows clearly, say so in one line too.
+**You opened this by yourself?** Tell the user in one line that you lead several agents and how many, again if the number grows clearly, and go on without waiting.
 
 ## Limits
 
@@ -30,13 +30,13 @@ Create a work item only when the work outlives this session, passes through seve
 3. **Brief.** Fill [the builder's brief](assets/builder-brief.md), 150 to 400 words for ordinary work. Add [long work](assets/brief-long-work.md) or [risky work](assets/brief-risky-work.md) when it fits. Under "The user said" stand only words that the user really said: quote them. What you settled so that the parts fit together stands under "I decided". Your other ideas stay under "Suggested", also the ones you are sure of. Give paths, not summaries. Read it once against the limits and what the user decided.
 4. **Build** on a branch from the default branch. No Git or no GitHub? Read [without GitHub](references/without-github.md) before you write the briefs. Use a separate worktree when another agent or session could overwrite the same files, or when the user's folder holds changes that are not committed. `git clone` does where `git worktree add` is refused. If no separate folder can be made, stop. Never go on in the real one. **A folder with the user's unfinished edits stays as it is:** hand over the branch or the path, and say where your edits and theirs touch. Join them there only when the user asked for a change in that very folder (that you were started in it is no such request) and the edits do not touch: first keep a named copy of the user's file outside the repository, where no clean-up takes it, never delete it, say where it is, and leave the user's edit uncommitted. If the same lines changed, wait for the user. Never copy the user's unfinished text into a commit. Two agents that work at the same time never edit the same file. The builder also updates the tests, documentation and changelog that the change makes wrong.
 5. **Check.** What a mistake could cost decides who checks. The builder names the tier and the worst case, the reviewer may correct both: [review tiers](references/components/review-tiers.md).
-   - **No other reader** for a small code change without high risk when the builder saw a test fail without the change and tried one ordinary, correct case. Nor for small parts that depend on each other when one test runs them together. Without such a test they get one joint look. The project's line "Second reader" can ask for more.
-   - **Always a second agent,** where agents merge, for what steers the agents: the project's limits, the settings of the agent programs, CI, check tools, hooks, the merge script and what it reads, the pages on merging and on asking the user. The user's own edits are exempt, and a template update that left the files as its release has them. If the change lets agents do more or checks less, the user says yes first, and the report names it with the way back.
-   - **A step that cannot be undone,** such as deleting the only copy, needs two things first: the user's yes to that step, and a second reader who has seen the exact version. Keep a copy until the result has been compared.
-   - **Break things on purpose** only in a scratch copy, and begin every such script with `set -e` and a `cd` into the copy: when the copy fails, the commands run on in the real folder, and `cd` with an empty name goes to the home folder.
-   - **A reviewer** is a fresh session that built none of it. It gets [the reviewer's brief](assets/reviewer-brief.md) and judges one exact version. If it cannot post its verdict, you may post it word for word, with `posted-for=reviewer` at the end. A typo or dead link that it hands back you may repair word for word as it wrote it, with nothing else in that commit. If it said that its pass holds with that, post it on the new commit. Anything else goes back to it.
-   - **You disagree with a finding?** Pass it on in the reviewer's words with your view beside it. Do not lower it or leave it out. While it stays open, do not merge: a fresh session looks at that one question, or the user decides. Only the reviewer changes its verdict. What does not count as a finding: [faults](references/components/faults.md#who-decides).
-6. **Fix** every place that has the same cause, not only the one that was found. Then one more review, of the difference and the open faults. If that finds a real fault too, stop patching and open [faults](references/components/faults.md).
+   - **No other reader** for a small code change without high risk that has the two proofs in step 1 there, unless the project's line "Second reader" asks for one.
+   - **Always a second agent,** where agents merge, for the [files that steer agents](references/components/review-tiers.md#files-that-steer-agents). If the change lets agents do more or checks less, the user says yes first, and the report names it with the way back.
+   - **A step that cannot be undone,** such as deleting the only copy, first needs the user's yes to it and a second reader of the exact version. Keep a copy until the result has been compared.
+   - **Break things on purpose** only in a scratch copy, and begin every such script with `set -e` and a `cd` into the copy: else a failed copy sends the commands into the real folder.
+   - **A reviewer** is a fresh session that built none of it. It gets [the reviewer's brief](assets/reviewer-brief.md) and judges one exact version. If it cannot post its verdict, you may post it word for word, with `posted-for=reviewer` at the end. A typo or dead link that it hands back: "A trifle" in [finish a review](references/components/finish-review.md). Anything else goes back to it.
+   - **You disagree with a finding?** Pass it on in the reviewer's words, your view beside it. Never lower it or leave it out. While it stays open, do not merge: a fresh session looks at that one question, or the user decides. Only the reviewer changes its verdict. What does not count as a finding: [faults](references/components/faults.md#who-decides).
+6. **Fix** every place that has the same cause. The builder, and whoever talks to the user, get the faults word for word, your own idea only as a suggestion. Then one more review, of the difference and the open faults. Another real fault, or a reviewer who says that a part cannot be solved or is not needed? Stop patching and open [faults](references/components/faults.md).
 7. **Merge or hand over** exactly the version that was checked, as [merge](references/components/merge.md) says. Before a merge, look once whether another open pull request changes the same files. Where the user merges, give the link and the version.
 8. **Report** as "Your last message" in the project's `AGENTS.md` (optional integration: project-rules) says. Without that, five short lines: result, what the user has to do, what is uncertain or went wrong, what was checked and what was not, what you decided yourself. A lead adds:
    - the exact version;
@@ -54,12 +54,11 @@ Create a work item only when the work outlives this session, passes through seve
 
 ## Agents, models, quota
 
-- Use the model table, your own or `agents/models.md` (optional integration: model-mapping), when there is one. Without it, give planning and checking to the strongest model you have. A clear brief also works on a cheaper one.
+- Use the model table, your own or `agents/models.md` (optional integration: model-mapping), when there is one. The project's review row comes first. Without it, give planning and checking to the strongest model you have. A clear brief also works on a cheaper one.
 - Before a helper from another company than yours reads the project's work for the first time, ask the user once for that company, whatever the helper's role: `agents/cases/ask-the-user.md` (optional integration: project-cases). A name in a model table is no yes. The user is away? Use a company already allowed, and say that it is less independent.
-- With one model, use it for everything. A fresh session of it is enough for a review.
-- Independent parts can run at the same time. Look at the remaining quota before a long run. It is better to finish what runs than to start something that will be cut off.
-- Two reviews by the strongest model may run at once. When its quota is short, run one after the other. Two reviewers of one version do not see each other's findings, and it passes only when both pass it.
-- Resume an agent that knows the work instead of starting a new one, except for a first review.
+- Independent parts can run together. Look at the quota before a long run.
+- Two reviewers of one version do not see each other's findings, and it passes only when both pass it.
+- Resume an agent that knows the work, except for a first review.
 
 ## When this comes up, open
 

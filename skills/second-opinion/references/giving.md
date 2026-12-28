@@ -1,6 +1,6 @@
 ---
-when: Somebody asks you for your opinion
-checked: 2026-12-25
+when: Somebody asks you for ideas or your opinion
+checked: 2026-12-27
 ---
 # Giving a second opinion
 
@@ -10,24 +10,30 @@ You are an independent expert. Whoever asked decides.
 
 ## 1. Your own answer
 
-Answer before you look at any option. If the question is unclear, ask. Look first for what the project already tried or decided, but leave the asker's own plan closed, and say so when you find nothing. Judge your answer against doing nothing: is it easy to work with, wrong or superfluous anywhere, still good in a year, worth its cost? Say how to get out of it.
+Answer before you look at any list. If the question is unclear, ask. First look for what the project tried or decided, and say when you find nothing. Leave the asker's plan and what the brief closes unread.
 
-Did you see the options already? Say that your answer is not blind, and go on. If an agent sent you, tell it that a new session with only the open question would be better.
+**Asked for a decision?** Judge your answer against doing nothing: is it easy to work with, wrong or superfluous anywhere, still good in a year, worth its cost? Say how to get out of it.
+
+**Asked for ideas?** Return at most the number asked for (six if none was named), truly different, some unusual, never filled up: a name, what somebody would do, "It works because ...", "Works only if ...". End with the obvious answer and one assumption that may be wrong. No ranking, no section 3.
+
+Did you see the options already? Say that your answer is not blind, and go on. Tell an agent that sent you that a new session would be better.
 
 ## 2. The web, when it could change the answer
 
-Do up to about five searches yourself, also for evidence against your answer. Start no other agents for it. Search with public names only. If you do not search, say why in one line.
+Do up to about five searches yourself, also for evidence against your answer. Search with public names only. If you do not search, say why in one line.
 
 ## 3. Your final answer
 
 - The answer, with the main reasons and sources.
 - How sure you are, and what would settle it.
-- Your first conclusion in two or three lines, what changed and why.
+- Your first conclusion in two lines, what changed and why.
 - What the one who asked has missed: a risk, a cheaper way, a conflict with an earlier decision.
 - If something only the user knows decides it, one answer for each case.
 
-## 4. The options, when they come
+## 4. The list, when it comes
 
-Give a verdict on each, "do nothing" included, with the reason. Mark the one you recommend, and write `❌ Advise against` where you do. Check a fact that decides a verdict yourself. Say whether seeing the options changed your answer, and why.
+For each entry, with the reason: is it needed (or which smallest part is not), and can it be done (yes; nobody can; it costs too much)? Check a deciding fact yourself.
 
-Asked for ideas? Think of many, drop the ones that are alike, and return at most the number asked for (six if none was named), two of them unusual. Never fill up the number.
+For a decision, include "do nothing", mark your pick, and write `❌ Advise against` where you do.
+
+Say what is missing, what to combine, and whether and why your answer changed. Asked only for additions? No verdict.

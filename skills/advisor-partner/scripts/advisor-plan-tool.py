@@ -219,7 +219,7 @@ def save(args):
         return
     print("in-session only")
 
-LEVELS = {"advisor-partner": ("normal", "guided", "hardcore", "extreme"), "advisor-associate": ("normal", "thorough")}
+LEVELS = {"advisor-partner": ("normal", "thorough", "hardcore", "extreme"), "advisor-associate": ("normal", "thorough")}
 QUESTION_ID = r"[A-Z]{1,3}[0-9]+[a-z]?"
 # The one line of `assets/plan.md` that is prose instead of a `<placeholder>`.
 TEMPLATE_GOAL = "For whom, what bothers them now, how they will see that it worked. What is in, what is out."
