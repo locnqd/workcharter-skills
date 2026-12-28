@@ -1,8 +1,17 @@
 # workcharter-skills
 
+> **These skills have moved to [conductory](https://github.com/nguyenquocduyloc/conductory).** This repository is archived since 28 December 2026 and stays at version 0.20.0. What you installed keeps working, but gets no repairs any more.
+>
+> To change over, remove the old skills first, or you have them twice:
+>
+> - **Skills command:** `npx skills remove`, choose the skills from here, then `npx skills add nguyenquocduyloc/conductory --skill '*'`. Did you install them for all projects? Then add `-g` to both commands.
+> - **Claude Code plugin:** `/plugin uninstall workcharter@workcharter`, then `/plugin marketplace add nguyenquocduyloc/conductory` and `/plugin install conductory@conductory`. The skills are then called `/conductory:…` instead of `/workcharter:…`.
+>
+> Three have a new name: `advisor-associate` is `advisor-quick`, `grant-authority` is `work-while-away`, and `model-domain` is `define-terms`. `write-skill` became the page [CONTRIBUTING.md](https://github.com/nguyenquocduyloc/conductory/blob/main/CONTRIBUTING.md).
+
 The agent workflow of [workcharter](https://github.com/nguyenquocduyloc/workcharter), distributed as a bundle of [Agent Skills](https://agentskills.io). Install it with the skills CLI or as a Claude Code plugin.
 
-**workcharter is the source of truth.** Everything under `skills/` is generated from a workcharter release tag and is never edited by hand. The first mirror is **v0.4.0**; [mirror.json](mirror.json) records the source commit, excluded skills and complete bundle. The plugin version is the source tag without its `v` prefix.
+**How it was made.** Everything under `skills/` is generated from a workcharter release tag and is never edited by hand. The first mirror is **v0.4.0**; [mirror.json](mirror.json) records the source commit, excluded skills and complete bundle. The plugin version is the source tag without its `v` prefix.
 
 ## What is included
 
@@ -29,7 +38,7 @@ The skills do not need a workcharter project. In one, they also follow its limit
 
 The skills that only you start receive `disable-model-invocation: true` for Claude Code and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Other hosts may interpret these controls differently. In the Claude plugin, for example, use `/workcharter:advisor-partner`.
 
-`tailor-template` is excluded because it only points to a guide in a generated workcharter project. New upstream skills are included automatically in a reviewed sync PR unless added to the generator's exclude list.
+`tailor-template` is excluded because it only points to a guide in a generated workcharter project.
 
 ## Install with the skills CLI
 
@@ -106,43 +115,6 @@ copier copy --trust gh:nguyenquocduyloc/workcharter ./my-project
 ```
 
 `--trust` allows the template's generation tasks to run. Follow workcharter's quick start and bootstrap guide for project setup. This skills distribution contains only the skill folders and their supporting files.
-
-## Contribute and maintain
-
-Change skill text in [workcharter](https://github.com/nguyenquocduyloc/workcharter), then release it there. Do not edit `skills/` here. Changes to the generator, validation, manifests or distribution docs belong in this repository. Use one topic per PR, work on a branch, and merge with a merge commit after CI passes.
-
-The sync workflow checks the latest stable GitHub release daily at 05:23 UTC, or accepts an optional `vMAJOR.MINOR.PATCH` tag through **Actions → Sync workcharter release → Run workflow**. It stops when the tag is already mirrored or a PR for `sync/<tag>` is already open. Before pushing or opening a PR, it regenerates the tree and runs the same complete validation as PR CI.
-
-**On automated sync PRs, a user with write access must approve the `validate` workflow run in the Actions tab before merge.** PRs opened with `GITHUB_TOKEN` need that approval for PR CI to run. A manual `workflow_dispatch` run does not replace the required PR check. See GitHub's [workflow triggering rules](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-when-your-workflow-runs/triggering-a-workflow#triggering-a-workflow-from-a-workflow) and [required-check restrictions](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks#checks-from-some-workflow-jobs-are-not-evaluated).
-
-The owner must enable **Allow GitHub Actions to create and approve pull requests** in Actions settings, and protect `main` with a ruleset requiring the `validate` check. The bot only opens PRs; it does not approve or merge them. No extra secret is needed. After merging a release's sync PR, the owner publishes the matching distribution tag (for example, `v0.4.0`) so pinned installs can resolve it.
-
-For local maintenance, use Python 3.11+, Node.js 22.20+ and Git. The Python scripts import only the standard library. Validation invokes the single pinned YAML parser, Node's `yaml@2.8.2`; CLI smoke checks pin `skills@1.10.1` and Claude Code `2.1.337`.
-
-```bash
-npm install --prefix .scratch/validation --no-save --no-package-lock --ignore-scripts yaml@2.8.2
-git clone --depth 1 --branch v0.4.0 https://github.com/nguyenquocduyloc/workcharter.git .scratch/workcharter
-python3 scripts/sync_skills.py --source .scratch/workcharter --tag v0.4.0
-python3 scripts/check.py --source .scratch/workcharter
-```
-
-For a later mirror, substitute the tag recorded in `mirror.json`. An existing workcharter checkout also works: the generator reads the tag's Git objects and ignores working-tree edits. An extracted repository tree needs `--commit` with the tag's full commit SHA; the caller supplies that provenance.
-
-Individual checks:
-
-```bash
-python3 -m unittest discover -s tests -v
-python3 scripts/validate_skills.py
-python3 scripts/sync_skills.py --source .scratch/workcharter --check
-npx -y @anthropic-ai/claude-code@2.1.337 plugin validate .
-DO_NOT_TRACK=1 DISABLE_TELEMETRY=1 npx -y skills@1.10.1 add . --list
-```
-
-Check mode writes nothing and exits nonzero with a file-by-file summary on drift. Generation copies every upstream file, preserves executable bits and replaces the generated tree to remove obsolete files. The only additions are the invocation guards and a `compatibility` line for skills declaring `metadata.requires: work-tracker`. Existing YAML is not reserialized. If upstream starts providing a field or policy file that conflicts with an addition, sync fails for review.
-
-The generator recognizes workcharter's current plain top-level keys and indented metadata string map. Unsupported metadata syntax fails for review; the separate validator parses full YAML and verifies both invocation guards.
-
-Claude plugin validation reports that the root `CLAUDE.md` is not loaded as plugin context. That file is for maintaining this repository; it contains only `@AGENTS.md`. Validation uses the normal mode so this expected warning does not fail CI. The separate plugin-directory checks also suggest an optional catalog icon.
 
 ## License and credits
 
