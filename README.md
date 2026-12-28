@@ -4,7 +4,7 @@
 >
 > To change over, remove the old skills first, or you have them twice:
 >
-> - **Skills command:** `npx skills remove`, choose the skills from here, then `npx skills add nguyenquocduyloc/conductory --skill '*'`.
+> - **Skills command:** `npx skills remove`, choose the skills from here, then `npx skills add nguyenquocduyloc/conductory --skill '*'`. Did you install them for all projects? Then add `-g` to both commands.
 > - **Claude Code plugin:** `/plugin uninstall workcharter@workcharter`, then `/plugin marketplace add nguyenquocduyloc/conductory` and `/plugin install conductory@conductory`. The skills are then called `/conductory:…` instead of `/workcharter:…`.
 >
 > Three have a new name: `advisor-associate` is `advisor-quick`, `grant-authority` is `work-while-away`, and `model-domain` is `define-terms`. `write-skill` became the page [CONTRIBUTING.md](https://github.com/nguyenquocduyloc/conductory/blob/main/CONTRIBUTING.md).
@@ -38,7 +38,7 @@ The skills do not need a workcharter project. In one, they also follow its limit
 
 The skills that only you start receive `disable-model-invocation: true` for Claude Code and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for Codex. Other hosts may interpret these controls differently. In the Claude plugin, for example, use `/workcharter:advisor-partner`.
 
-`tailor-template` is excluded because it only points to a guide in a generated workcharter project. New upstream skills are included automatically in a reviewed sync PR unless added to the generator's exclude list.
+`tailor-template` is excluded because it only points to a guide in a generated workcharter project.
 
 ## Install with the skills CLI
 
