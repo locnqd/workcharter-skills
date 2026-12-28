@@ -8,7 +8,7 @@ Look where the plan and each skill you will need would stop and ask. What you ca
 
 ## The first box, filled in
 
-A choir site; the user leaves for the night. Its problems, numbers and defaults are made up: copy the shape, and show only what you found yourself.
+A choir site; the user leaves for the night. Its problems, numbers and defaults are made up: copy the shape, and show only what you found yourself. More than four ticks: "1/2" and "2/2", and question 4 opens the next box.
 
 > **1. Until when?** Saturday 08:00, Lisbon time / Saturday 12:00 / another time
 >
@@ -18,33 +18,34 @@ A choir site; the user leaves for the night. Its problems, numbers and defaults 
 > - [ ] Publish the concert page on choir.example. Anybody can see it, and tonight's repairs to it too; I can take it down again.
 > - [ ] Delete the 214 pictures in `old-photos/`. There is no copy, they are gone for good.
 > - [ ] Send the rehearsal mail to the 62 members, once. It cannot be taken back.
-> - [ ] Spend up to 15 euros on shrinking the pictures.
+> - [ ] Put a finished part into the main version even if one thing in it still works wrongly and I could not repair it. Example: the archive shows two pictures in the wrong order. My report names it. Empty: that part waits for you, the rest goes on. Even with a tick it waits when data could get lost, somebody could see or change what they should not, something no longer works that worked before, or visitors would see it at once.
 >
 > **4. My allowance of AI use will run out before I am done. What should I do?** 20% is left until 02:00, the work needs roughly 35%, judging by yesterday. Nothing ticked: I wait until 02:00.
 > - [ ] Go on with a second AI model, B, which may already read this project.
-> - [ ] The AI chooses what is best.
+> - [ ] The advisor chooses.
 >
 > **Before you go:** plug in the laptop, the battery lasts 3 hours. Sign in to the mail service again, the login ends at 23:00.
 >
-> **Decided, change any line:** I use a free add-on for the gallery that passed my checks. If a repair fails twice, I try another way, then leave it unfinished for you; nobody uses it yet. If an online service does not answer, I try a few times, then do other work. If an AI model stops working, I take the next best one of a company you already allowed, and say so. Older faults that I find go into my report.
+> **Decided, change any line:** I use a free add-on for the gallery that passed my checks. If two reviews of this work find real faults, I try another way where you left that to me, then it waits for you, unless you ticked the last line of 3. If an online service does not answer, I try a few times, then do other work. If an AI model stops working, I take the next best one of a company you already allowed, and say so. Older faults that I find go into my report.
 >
 > **I do** the concert page and the archive, and what you ticked. **I leave** the rest. **I stop** on Saturday at 08:00.
->
-> *Optional. Skipped, the archive is sorted by year:* **How should it be sorted?** As recommended / let me pick / the AI chooses what is best
 
-## Faults that drag other parts along
+## When something goes wrong
 
-Only from `guided` or `thorough` on, and only when later parts of the plan need earlier ones. At `normal`, ask none of this: stop that part, do other work, report. Name two to four such faults of this plan, each with the answers to pick from. Taking something back and merging a repair are permissions: "no" first, no pick of yours.
+Ask none of this at `normal`: take a way on that [faults](components/faults.md#when-it-does-not-get-done) allows, or stop that part, do other work and report. Else ask only what can happen in this plan, at most four in a box. Question 9 comes always, and at `hardcore` or `extreme` the last tick of 8 too: without it, that part stops at the second review that finds a real fault.
 
-> *Optional. Skipped, I stop that part, do other work and tell you:*
+> **5. I cannot finish the new page layout, which the archive needs. What about the archive?** Prepare it in the old layout; nobody sees it yet (my pick) / leave it / the advisor chooses
 >
-> **5. I cannot finish the new page layout, which the archive needs. What about the archive?** Prepare it in the old layout; nobody sees it yet (my pick) / leave it / the AI chooses what is best
+> **6. The AI that checks my work says, and a second one agrees: this fault cannot be repaired, or this part is not needed. What then?** Leave the part out, ready for you to look at (my pick) / try one other way first / stop it and wait for you
 >
-> **6. Only if you ticked the concert page: it breaks the site for visitors. May I put the old one back?** Both can be undone. No, they see the broken page until you are back / yes / the AI chooses between these two
+> **7. An idea of yours turns out not to work, such as sorting by singer when most pictures name none. What then?** Stop that part and show you why (my pick) / also build the nearest thing that works, unpublished / go on as you said
 >
-> **7. While building the archive I find a fault in the layout that is already finished. May I change the layout?** Both can be undone. No, I prepare the change for you / yes, once another AI has checked it, if it changes nothing you picked / the AI chooses between these two
+> **8. Which of these may I do without you?** Each can be taken back. Empty: it waits.
+> - [ ] Put the old concert page back if the new one breaks the site. Until then visitors see it broken.
+> - [ ] Change the finished layout if the archive shows a fault in it, once another AI has checked it, if it changes nothing you picked.
+> - [ ] If two reviews of this work find real faults, ask another AI, of a company you already allowed, whether my way is right, and then try another. What it says is advice, never a yes.
 >
-> **8. I tried several times and cannot repair something. May I ask three other AIs that have not seen it, and do what two of them agree on?** No, that part waits / yes
+> **9. Something comes up that nobody foresaw, and I would normally ask you. What then?** Decide what can be taken back, falls under no limit and changes none of your picks, and tell you (my pick) / leave it for you. Whatever your project's limits say I must ask you about waits in any case, such as money, passwords, settings, deleting or going public.
 
 Second opinions never give a permission, and change what the user picked only if the user said so.
 
@@ -64,6 +65,8 @@ Give the numbers you found. Call an estimate rough, and invent none.
 Question 2 has only the two answers of the example. Say that visitors see nothing only if you checked that merging puts nothing online. Whatever reaches outsiders stands here, even when the merge sets it off. While the grant runs, a tick for something public also covers repairs and updates of the same thing, in the same place, for the same people. A message or package that cannot be taken back goes out only as named.
 
 - **Going public:** who sees it, and can it be taken back? A tick of its own for each release, site or package.
+- **A finished part with a fault you could not repair:** only when finished work will be merged, and with the four cases that wait in any case, as in the example.
+- **Leftover faults as issues,** only in the user's own repositories, and when the project's line does not answer it. In somebody else's, each issue waits for a yes to its text: "Write down small faults that are left over as notes on the project's GitHub page ("issues"), at most three, none that is already there. Everybody who can see the project can read them; I can close them, but they stay readable. Never for security or lost data: those I tell only you."
 - **A merge in somebody else's project, or of a fork:** each pull request by name.
 - **Personal data reaches somebody new,** or a message goes out: what, to whom, how many at most.
 - **Later sessions will do the same,** updates included: a tick with the exact line for the project's rules ("Later sessions" in `agents/cases/ask-the-user.md` (optional integration: project-cases)). It counts once it is merged, after a second agent has looked.

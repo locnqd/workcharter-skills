@@ -1,6 +1,6 @@
 # <The task in one line>
 
-You build this in a session that has not seen the talk behind it. What stands under "Must" holds. The rest is my best guess: if you find a better way, take it and say why in one line.
+You build this in a session that has not seen the talk behind it. What stands under "Must" holds. The rest is my best guess.
 
 ## Must
 - **Goal, and why it matters:** <one or two sentences>
@@ -20,13 +20,13 @@ You build this in a session that has not seen the talk behind it. What stands un
 - **Start at:** <paths>
 - **Work in:** <branch, worktree or folder>
 - **Facts about outside tools:** <fact, version, link> (<"ran it" or "not checked">)
-- **A way to do it:** <method>
+- **A way to do it:** <method. For a repair: only ideas; the faults stand word for word under "Must", with "closed when" as "Done when">. One candidate: take a better way if you find one, with one line why. In a repair, first find the cause, and take away before you add, but nothing the user asked for.
 - **Look it up** before you build something new, rely on how an outside tool behaves, or try the next fix after one that failed: `<orchestrate-work>/references/components/look-it-up.md`
 
 <Add `brief-long-work.md` or `brief-risky-work.md` here when it fits. Else delete this line.>
 
 ## Hand over
-Run the checks, the project's own check command too, and read your whole diff. Break code on purpose only in a scratch copy. A failed `cd` lets the next command run in the wrong place: begin every script with `set -e` and a `cd` to a full path, and give every Git command that writes its folder, `git -C <full path>`. Update the tests, documentation and changelog that your change makes wrong. After two passes over your own work, hand over what is still open instead of polishing on. Commit; <push and open the pull request | do not push>. If something is unclear, finish the clear part and ask me in your report.
+Run the checks, the project's own check command too, and read your whole diff. Break code on purpose only in a scratch copy. A failed `cd` lets the next command run in the wrong place: begin every script with `set -e` and a `cd` to a full path, and give every Git command that writes its folder, `git -C <full path>`. Update the tests, documentation and changelog that your change makes wrong. After two passes over your own work, hand over what is open. Commit; <push and open the pull request | do not push>. If something is unclear, finish the clear part and ask me in your report.
 
 Report:
 1. What is there now, and the exact version (commit, or number of the copy).

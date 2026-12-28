@@ -3,7 +3,7 @@ title: <goal in one line>
 status: draft
 skill: <advisor-partner or advisor-associate>
 mode: <advise, explain, brief or implement>
-intensity: <associate has normal or thorough, partner has normal, guided, hardcore or extreme>
+intensity: <normal or thorough; advisor-partner also hardcore or extreme>
 ---
 
 ## Next step
