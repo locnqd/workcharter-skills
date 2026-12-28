@@ -12,6 +12,7 @@ The agent workflow of [workcharter](https://github.com/nguyenquocduyloc/workchar
 | `advisor-partner` | Large, uncertain or costly decisions: compares the ways, recommends one, then writes a brief or has the work done. | Yes |
 | `grant-authority` | Finish agreed work while you are away, after asking what it needs from you. | Yes |
 | `progress-report` | Check the evidence for each task of a plan and report how much is done. Changes nothing. | Yes |
+| `brainstorm` | Collect and develop ideas together, before anybody judges them. | — |
 | `second-opinion` | Get another model's view on a choice, or give one. | — |
 | `orchestrate-work` | Run work that needs several agents, with an independent check. | — |
 | `plan-work` | Write work down so that another session can go on with it. | — |
